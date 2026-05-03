@@ -1,0 +1,511 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aom Jelly - Portfolio & Commission</title>
+    
+    <!-- Fonts: Prompt for Thai, Cinzel for Luxury Logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        luxury: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        dark: '#0f0f11',
+                        darker: '#0a0a0c',
+                        gold: '#FFD700',
+                        'gold-light': '#FFE44D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050507;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.04) 0%, transparent 60%),
+                radial-gradient(circle at 0% 100%, rgba(255, 215, 0, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.01) 0%, transparent 50%);
+            color: #e2e8f0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Effect - Premium Polish */
+        .glass-card {
+            background: rgba(18, 18, 20, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Glowing Gold Text */
+        .text-glow-gold {
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7), 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Profile Ring Animation */
+        .profile-ring {
+            background: linear-gradient(45deg, #FFD700, #b8860b, #FFD700);
+            padding: 3px;
+            border-radius: 50%;
+            animation: rotate 4s linear infinite;
+        }
+        .profile-inner {
+            background-color: #111;
+            border-radius: 50%;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Page Transition */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0c; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+
+        /* Nav Button Active State */
+        .nav-btn.active {
+            color: #FFD700;
+            transform: translateY(-5px);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+        }
+
+        /* Luxury Gold Dust Background */
+        .star-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+            /* เพิ่มจุดดวงดาวเล็กๆ ให้กระจายตัวสวยงามมากขึ้น */
+            background-image: url("data:image/svg+xml,%3Csvg width='250' height='250' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='40' r='0.6' fill='%23FFD700' opacity='0.4'/%3E%3Ccircle cx='180' cy='80' r='0.8' fill='%23FFD700' opacity='0.3'/%3E%3Ccircle cx='120' cy='190' r='0.5' fill='%23fff' opacity='0.3'/%3E%3Ccircle cx='210' cy='220' r='0.7' fill='%23FFD700' opacity='0.4'/%3E%3Ccircle cx='60' cy='230' r='0.6' fill='%23fff' opacity='0.2'/%3E%3Ccircle cx='230' cy='30' r='0.4' fill='%23FFD700' opacity='0.5'/%3E%3Ccircle cx='90' cy='110' r='0.4' fill='%23fff' opacity='0.5'/%3E%3Ccircle cx='160' cy='150' r='0.3' fill='%23FFD700' opacity='0.6'/%3E%3Ccircle cx='10' cy='130' r='0.5' fill='%23fff' opacity='0.4'/%3E%3C/svg%3E");
+            mask-image: radial-gradient(ellipse at center, transparent 15%, black 100%);
+            -webkit-mask-image: radial-gradient(ellipse at center, transparent 15%, black 100%);
+            animation: twinkle 8s infinite alternate ease-in-out;
+            opacity: 0.8;
+        }
+
+        /* Shooting Star Effect (ดาวตก) */
+        .shooting-star-area {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.6), rgba(255, 255, 255, 1));
+            border-radius: 999px;
+            filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.8));
+            animation: shoot 8s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: rotate(225deg) translateX(0); width: 0; opacity: 0; }
+            5% { width: 80px; opacity: 1; }
+            12% { transform: rotate(225deg) translateX(500px); width: 0; opacity: 0; }
+            100% { transform: rotate(225deg) translateX(500px); width: 0; opacity: 0; }
+        }
+
+        /* Elegant Ambient Glow */
+        .elegant-glow {
+            position: fixed;
+            top: -20%; left: -10%;
+            width: 120vw; height: 120vh;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+        .elegant-glow-2 {
+            position: fixed;
+            bottom: -20%; right: -10%;
+            width: 100vw; height: 100vh;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.03) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.4; transform: scale(1); }
+            100% { opacity: 0.9; transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex justify-center overflow-x-hidden">
+
+    <!-- Shooting Stars Layer -->
+    <div class="shooting-star-area">
+        <div class="shooting-star" style="top: 10%; left: 80%; animation-delay: 0s;"></div>
+        <div class="shooting-star" style="top: -10%; left: 50%; animation-delay: 3s;"></div>
+        <div class="shooting-star" style="top: 40%; left: 110%; animation-delay: 6s;"></div>
+    </div>
+
+    <!-- Elegant Luxury Background -->
+    <div class="elegant-glow"></div>
+    <div class="elegant-glow-2"></div>
+    <div class="star-bg"></div>
+
+    <!-- Mobile Container (Max width for desktop to look like mobile) -->
+    <div class="w-full max-w-md relative min-h-screen flex flex-col pb-24">
+
+        <!-- Top Section (Always Visible) -->
+        <header class="pt-10 pb-6 flex flex-col items-center z-10 px-6">
+            <!-- 1: Profile Picture -->
+            <div class="w-28 h-28 rounded-full profile-ring shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+                <div class="profile-inner overflow-hidden relative group">
+                    <!-- Placeholder Profile Image (Star/Galaxy theme) -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+                        <i class="fa-solid fa-moon text-gold text-4xl opacity-80 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2: Shop Name (Pill Shape) -->
+            <div class="mt-6 px-10 py-3 glass-card rounded-full flex items-center gap-4 shadow-[0_0_15px_rgba(255,215,0,0.1)]">
+                <i class="fa-solid fa-sparkles text-gold text-sm opacity-80"></i>
+                <h1 class="text-4xl font-luxury font-bold tracking-widest text-glow-gold uppercase">Aom Jelly</h1>
+                <i class="fa-solid fa-sparkles text-gold text-sm opacity-80"></i>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 px-5 relative z-10">
+
+            <!-- ================= PAGE 1: HOME ================= -->
+            <section id="page-home" class="page-content active">
+                <div class="glass-card rounded-3xl p-6 text-sm leading-relaxed relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gold opacity-5 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                    
+                    <h2 class="text-gold font-semibold text-lg mb-4 flex items-center gap-2 border-b border-gray-700/50 pb-2">
+                        <i class="fa-solid fa-desktop"></i> รับออกแบบเว็บไซต์ทุกรูปแบบ
+                    </h2>
+                    
+                    <!-- 3: Detail Box Content (Updated) -->
+                    <div class="space-y-4 relative">
+                        <div class="bg-gold/10 p-4 rounded-xl border border-gold/30 text-center mb-4">
+                            <span class="text-gold font-bold text-lg">ราคาเริ่มต้น 149 ฿</span>
+                        </div>
+
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-caret-right text-gold text-xs"></i>
+                                <span>เว็บเรทราคาแอปพรีเมียม</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-caret-right text-gold text-xs"></i>
+                                <span>เว็บเรทราคารับเติมเกมส์</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-caret-right text-gold text-xs"></i>
+                                <span>เว็บเรทราคารับทำป้าย</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-plus text-gold text-xs"></i>
+                                <span class="text-white font-medium">เว็บอื่น ๆ สอบถามเพิ่มเติม</span>
+                            </li>
+                        </ul>
+
+                        <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 mt-4 text-xs text-gray-300">
+                            <p class="mb-2"><i class="fa-solid fa-check text-[#00B900] mr-1"></i> <strong>ไม่จำกัดข้อมูลในการใส่</strong> อยากให้แสดงอะไรบนเว็บ แจ้งมาได้เลย ทางร้านออกแบบจัดวางให้ครบตามต้องการ</p>
+                        </div>
+                        
+                        <div class="flex items-center justify-center gap-2 mt-4 text-red-400 text-xs font-medium bg-red-500/10 p-2 rounded-lg border border-red-500/20">
+                            <i class="fa-solid fa-clock"></i>
+                            <span>ไม่รับงานเร่ง ขอคนสะดวกรองาน</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 2: EXAMPLE ================= -->
+            <section id="page-example" class="page-content">
+                <div class="glass-card rounded-3xl p-6">
+                    <h2 class="text-gold font-semibold text-lg mb-4 flex items-center gap-2 border-b border-gray-700/50 pb-2">
+                        <i class="fa-solid fa-layer-group"></i> ผลงานตัวอย่าง (Example)
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Mockup Work Items as Links -->
+                        <a href="https://restless-fog-bea4.aomjaejelly.workers.dev" target="_blank" rel="noopener noreferrer" class="relative aspect-square rounded-xl border border-gray-700 hover:border-gold/50 transition-all cursor-pointer overflow-hidden group shadow-lg">
+                            <img src="https://raw.githubusercontent.com/aomjalie/34455/202e7a12e4f9ab3db8cd06e83dcbf1476bacfc69/IMG_3411.jpeg" alt="Work 01" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-2 w-full text-center z-10">
+                                <span class="text-xs uppercase font-medium text-white group-hover:text-gold transition-colors drop-shadow-md">Work 01</span>
+                            </div>
+                        </a>
+                        <a href="https://plain-term-c064.aomjaejelly.workers.dev" target="_blank" rel="noopener noreferrer" class="relative aspect-square rounded-xl border border-gray-700 hover:border-gold/50 transition-all cursor-pointer overflow-hidden group shadow-lg">
+                            <img src="https://raw.githubusercontent.com/aomjalie/34455/202e7a12e4f9ab3db8cd06e83dcbf1476bacfc69/IMG_3410.jpeg" alt="Work 02" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-2 w-full text-center z-10">
+                                <span class="text-xs uppercase font-medium text-white group-hover:text-gold transition-colors drop-shadow-md">Work 02</span>
+                            </div>
+                        </a>
+                        <a href="https://solitary-base-4943.aomjaejelly.workers.dev" target="_blank" rel="noopener noreferrer" class="relative aspect-square rounded-xl border border-gray-700 hover:border-gold/50 transition-all cursor-pointer overflow-hidden group shadow-lg">
+                            <img src="https://raw.githubusercontent.com/aomjalie/34455/202e7a12e4f9ab3db8cd06e83dcbf1476bacfc69/IMG_3395.jpeg" alt="Work 03" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-2 w-full text-center z-10">
+                                <span class="text-xs uppercase font-medium text-white group-hover:text-gold transition-colors drop-shadow-md">Work 03</span>
+                            </div>
+                        </a>
+                        <a href="https://plain-mode-be95.aomjaejelly.workers.dev/#" target="_blank" rel="noopener noreferrer" class="relative aspect-square rounded-xl border border-gray-700 hover:border-gold/50 transition-all cursor-pointer overflow-hidden group shadow-lg">
+                            <img src="https://raw.githubusercontent.com/aomjalie/34455/202e7a12e4f9ab3db8cd06e83dcbf1476bacfc69/IMG_3392.jpeg" alt="Work 04" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
+                            <div class="absolute bottom-2 w-full text-center z-10">
+                                <span class="text-xs uppercase font-medium text-white group-hover:text-gold transition-colors drop-shadow-md">Work 04</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 3: PRICE ================= -->
+            <section id="page-price" class="page-content">
+                <div class="glass-card rounded-3xl p-6">
+                    <h2 class="text-gold font-semibold text-lg mb-4 flex items-center gap-2 border-b border-gray-700/50 pb-2">
+                        <i class="fa-solid fa-tag"></i> อัตราค่าบริการ (Price)
+                    </h2>
+                    
+                    <div class="space-y-3">
+                        <!-- หมวดหมู่: เขียนโค้ดตามบรรทัด -->
+                        <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50">
+                            <h3 class="text-white font-medium mb-3 flex items-center gap-2"><i class="fa-solid fa-code text-gold text-xs"></i> งานเขียนโค้ด</h3>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex justify-between items-center">
+                                    <span>เริ่มต้น (ไม่เกิน 200 lines รวมโลโก้)</span>
+                                    <span class="text-gold font-semibold">129 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <span>เกิน 200 lines เริ่มต้น</span>
+                                    <span class="text-gold font-semibold">139 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <span>เกิน 400 lines เริ่มต้น</span>
+                                    <span class="text-gold font-semibold">179 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <span>เกิน 600 lines เริ่มต้น</span>
+                                    <span class="text-gold font-semibold">249 ฿</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- หมวดหมู่: สั่งทำใหม่ -->
+                        <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50 hover:bg-gray-800/60 transition-colors">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium text-white flex items-center gap-2"><i class="fa-solid fa-palette text-gold text-xs"></i> สั่งทำใหม่เป็นแบบของตัวเอง</span>
+                                <span class="text-gold font-bold">289 ฿</span>
+                            </div>
+                        </div>
+
+                        <!-- หมวดหมู่: เพิ่มเติม & แก้ไข -->
+                        <div class="bg-gray-800/40 p-4 rounded-xl border border-gray-700/50">
+                            <h3 class="text-white font-medium mb-3 flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-gold text-xs"></i> เพิ่มเติมและแก้ไขงาน</h3>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex justify-between items-start">
+                                    <span>แบนเนอร์ 1–2 รูป <br><span class="text-xs text-gray-500">(มากกว่านี้ +รูปละ 5 ฿)</span></span>
+                                    <span class="text-gold font-semibold">+30 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center border-t border-gray-700/50 pt-2 mt-2">
+                                    <span class="text-[#00B900]"><i class="fa-solid fa-check mr-1"></i> แก้ไขฟรี</span>
+                                    <span class="text-[#00B900] font-semibold">1 ครั้ง</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <span>แก้ข้อความ</span>
+                                    <span class="text-gold font-semibold">จุดละ 5 ฿</span>
+                                </li>
+                                <li class="flex justify-between items-center">
+                                    <span>เปลี่ยนรูป</span>
+                                    <span class="text-gold font-semibold">จุดละ 29 ฿</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gold/10 p-3 rounded-xl border border-gold/20 text-center mt-2">
+                            <p class="text-xs text-gold-light"><i class="fa-solid fa-circle-check mr-1"></i> สามารถมัดจำก่อน 50% ได้</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 4: CONTACT ================= -->
+            <section id="page-contact" class="page-content">
+                <div class="glass-card rounded-3xl p-6">
+                    <h2 class="text-gold font-semibold text-lg mb-6 flex items-center gap-2 border-b border-gray-700/50 pb-2">
+                        <i class="fa-solid fa-paper-plane"></i> ช่องทางการติดต่อ (Contact)
+                    </h2>
+                    
+                    <div class="space-y-3">
+                        <a href="https://lin.ee/SWP66s6" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-[#00B900]/10 hover:bg-[#00B900]/20 border border-[#00B900]/30 p-4 rounded-2xl transition-all">
+                            <div class="w-10 h-10 rounded-full bg-[#00B900] flex items-center justify-center text-white text-xl">
+                                <i class="fa-brands fa-line"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium">LINE Official</h3>
+                                <p class="text-xs text-gray-400">@574jjqac (มี @ ด้วย)</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right ml-auto text-gray-500"></i>
+                        </a>
+
+                        <a href="#" class="flex items-center gap-4 bg-gradient-to-r from-[#833AB4]/10 via-[#FD1D1D]/10 to-[#F56040]/10 hover:from-[#833AB4]/20 hover:to-[#F56040]/20 border border-[#E1306C]/30 p-4 rounded-2xl transition-all">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#FFDC80] via-[#FD1D1D] to-[#833AB4] flex items-center justify-center text-white text-xl">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium">Instagram</h3>
+                                <p class="text-xs text-gray-400">aomjelly.work</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right ml-auto text-gray-500"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/aomjelly.studio?" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-[#1877F2]/10 hover:bg-[#1877F2]/20 border border-[#1877F2]/30 p-4 rounded-2xl transition-all">
+                            <div class="w-10 h-10 rounded-full bg-[#1877F2] flex items-center justify-center text-white text-xl">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium">Facebook Page</h3>
+                                <p class="text-xs text-gray-400">Aomjelly.studio</p>
+                            </div>
+                            <i class="fa-solid fa-chevron-right ml-auto text-gray-500"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation (Fixed at bottom of container) -->
+        <!-- 4, 5, 6, 7: Navigation Buttons -->
+        <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-center">
+            <div class="w-full max-w-md bg-darker/90 backdrop-blur-md border-t border-gray-800/60 pb-safe pt-2 px-4 pb-4">
+                <div class="flex justify-between items-center px-2">
+                    
+                    <!-- 6: Home -->
+                    <button onclick="switchPage('home')" id="nav-home" class="nav-btn active flex flex-col items-center gap-1 w-16 text-gray-400">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800/30">
+                            <i class="fa-solid fa-house text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase font-medium">Home</span>
+                    </button>
+
+                    <!-- 4: Example -->
+                    <button onclick="switchPage('example')" id="nav-example" class="nav-btn flex flex-col items-center gap-1 w-16 text-gray-400">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800/30">
+                            <i class="fa-solid fa-images text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase font-medium">Example</span>
+                    </button>
+
+                    <!-- 5: Price -->
+                    <button onclick="switchPage('price')" id="nav-price" class="nav-btn flex flex-col items-center gap-1 w-16 text-gray-400">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800/30">
+                            <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase font-medium">Price</span>
+                    </button>
+
+                    <!-- 7: Contact -->
+                    <button onclick="switchPage('contact')" id="nav-contact" class="nav-btn flex flex-col items-center gap-1 w-16 text-gray-400">
+                        <div class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800/30">
+                            <i class="fa-solid fa-address-book text-lg"></i>
+                        </div>
+                        <span class="text-[10px] uppercase font-medium">Contact</span>
+                    </button>
+
+                </div>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- JavaScript for Navigation -->
+    <script>
+        function switchPage(pageId) {
+            // 1. Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Remove active state from all nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-gray-400');
+            });
+
+            // 3. Show target page
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // 4. Set active state to clicked button
+            const activeBtn = document.getElementById('nav-' + pageId);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-gray-400');
+            
+            // 5. Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+```
